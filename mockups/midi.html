@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The midi lookbook</title>
+<meta name="claude:search" content="Portfolio website mockup styled as a fashion lookbook on baby pink. Each project is a hand-inked midi skirt with a print taken from the project. A hem slider changes the skirt from mini to midi to maxi and shows more or less of the case study.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--pink:#f5b5c8;--ink:#141012;--red:#b3123f}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--pink);color:var(--ink);font:17px/1.5 Jost,Futura,'Century Gothic',sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
+h1,h2,p,dl,dd{margin:0}a{color:inherit;text-underline-offset:4px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px clamp(16px,4vw,56px)}
+header h1{font-size:21px;font-weight:600}
+header nav{display:flex;gap:clamp(8px,2vw,26px)}
+header button[aria-current=true]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+#run{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+#run::-webkit-scrollbar{display:none}
+.look{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);height:100%;overflow:hidden;position:relative}
+.look:nth-child(even){background:#fff}
+.look canvas{width:100%;height:100%;color:var(--ink);display:block}
+.text{align-self:center;padding:0 clamp(16px,6vw,96px) 0 0;max-width:640px;max-height:100%;overflow-y:auto}
+.text h2{font-weight:500;font-size:clamp(38px,5vw,52px);line-height:1.02;letter-spacing:-.02em}
+.no{font-size:19px;margin-bottom:6px}
+.one{font-size:clamp(20px,1.9vw,25px);line-height:1.35;margin-top:16px;max-width:24em}
+.two,.three{display:none;margin-top:16px;max-width:34em}
+[data-hem="1"] .two,[data-hem="2"] .two,[data-hem="2"] .three{display:block}
+.label{margin-top:24px;background:#fff;border:1.5px solid var(--ink);display:inline-block;padding:13px 18px;font-size:16px;position:relative}
+.look:nth-child(even) .label{background:var(--pink)}
+.label::before,.label::after{content:"";position:absolute;top:-6px;width:12px;height:10px;border-top:2px solid var(--ink);border-left:2px solid var(--ink);transform:rotate(45deg) scale(.7)}
+.label::before{left:10px}.label::after{right:10px}
+.label b{font-weight:600}
+footer{background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:10px clamp(16px,4vw,56px) 12px}
+footer label{display:flex;align-items:center;gap:16px;flex:0 1 560px}
+footer label>span:first-child{font-weight:500;white-space:nowrap}
+.hem{flex:1}
+.hem div{display:flex;justify-content:space-between;font-size:15px}
+input[type=range]{appearance:none;width:100%;height:28px;background:none;margin:0;display:block;cursor:ew-resize}
+input::-webkit-slider-runnable-track{height:3px;background:repeating-linear-gradient(90deg,#fff 0 9px,transparent 9px 15px)}
+input::-webkit-slider-thumb{appearance:none;width:26px;height:26px;border-radius:50%;background:var(--pink);border:2px solid #fff;margin-top:-12px}
+input::-moz-range-track{height:3px;background:repeating-linear-gradient(90deg,#fff 0 9px,transparent 9px 15px)}
+input::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--pink);border:2px solid #fff}
+.step{display:flex;gap:8px;flex:none}.step button{width:48px;flex:none;padding:0;border:1.5px solid #fff;border-radius:50%;height:48px;font-size:21px}.step button:hover{background:var(--pink);color:var(--ink)}
+@media(max-width:760px){
+ header{padding-block:4px;flex-wrap:wrap;column-gap:16px;row-gap:0}header nav{font-size:15px;gap:12px}
+ .look{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+ .text{padding:0 16px 18px;align-self:end;max-height:48vh}.text h2{font-size:34px}.one{margin-top:6px;font-size:18px}.two,.three{margin-top:8px;font-size:16px}.label{margin-top:12px;padding:8px 14px}
+ footer label>span:first-child{display:none}.step button{width:44px;height:44px}
+}
+</style>
+</head>
+<body data-hem="1">
+<header><h1>Tiffany Xiao</h1><nav id="nav" aria-label="Looks"></nav></header>
+<main id="run" tabindex="0" aria-label="Lookbook"></main>
+<footer>
+  <label for="hem"><span>Hem length</span><span class="hem"><input id="hem" type="range" min="0" max="2" step="1" value="1" aria-valuetext="Midi"><div aria-hidden="true"><span>Mini</span><span>Midi</span><span>Maxi</span></div></span></label>
+  <div class="step"><button id="prev" aria-label="Previous look">←</button><button id="next" aria-label="Next look">→</button></div>
+</footer>
+<script src="ink.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s), { line, dot, hatch, fit } = Ink;
+const looks = [
+ { n: 'Flashback', cut: 'Pleated, in contact-sheet print', one: 'A shared album that finds the group’s best photos.',
+   two: 'Everyone at the party took photos, and nobody has all of them. Guests scan a code, add theirs, and likes decide the best shots.',
+   three: 'Each album has two links. Contributors sign in and add photos. Viewers only look, and get copies with the GPS data removed, so sharing an album never shares where you live.',
+   fab: '60% TypeScript, 40% stubbornness', care: 'Next.js, Supabase, Cloudflare R2. Still being hemmed.' },
+ { n: 'Nook', cut: 'A-line, with very good pockets', one: 'A pixel-art desk for your whole life.',
+   two: 'Each object opens a room. The globe is a map of places you’ve been and want to go. The CD is what you’re listening to.',
+   three: 'The room is drawn in code, and so is the rain: its sound is generated in the browser with Web Audio instead of played from a recording.',
+   fab: '70% TypeScript, 30% rain', care: 'Next.js, Leaflet, Web Audio. Machine washable.' },
+ { n: 'Task4Impact', cut: 'Wrap skirt, in dependency-graph print', one: 'Project plans, drawn as graphs.',
+   two: 'Describe a project and Gemini breaks it into a graph of tasks, then matches each one to a developer’s skills and interests.',
+   three: 'Made with a Hack4Impact team. I designed the interface and visual style, built the home and project pages in React, and connected the pages with React Router.',
+   fab: '50% React, 50% teamwork', care: 'React, Flask, Firestore, Gemini. Wash with similar tasks.' },
+ { n: 'Workwear', cut: 'Dark denim, reinforced seams', one: 'Interning at RTX BBN Technologies, summer 2026.',
+   two: 'I built interface components for a guided mode that leads people step by step through complex planning software.',
+   three: 'I also traced a time zone bug from storage to screen, tested a file import pipeline from a legacy system, and helped automate regression tests, cutting test time by 80%.',
+   fab: '80% less manual testing, 20% coffee', care: 'JavaScript, Cypress, MongoDB, Docker. Tumble dry.' }];
+$('#run').innerHTML = looks.map((l, i) => `<section class="look" aria-label="Look ${i + 1}"><canvas role="img" aria-label="Ink drawing of a skirt: ${l.cut}"></canvas><div class="text"><p class="no">Look ${i + 1}. ${l.cut}</p><h2>${l.n}</h2><p class="one">${l.one}</p><p class="two">${l.two}</p><p class="three">${l.three}</p><p class="label"><b>${l.fab}</b><br>${l.care}</p></div></section>`).join('');
+$('#nav').innerHTML = looks.map((l, i) => `<button data-i="${i}">Look ${i + 1}</button>`).join('');
+const cvs = [...document.querySelectorAll('canvas')], CX = 260, W = 56, TOP = 96, HEMS = [262, 452, 612];
+
+// half-width of each cut at height y
+const cut = [y => W + (y - TOP) * .39, y => W + (y - TOP) * .31 + 14 * Math.sin(Math.min(1, (y - TOP) / 130) * 1.57), y => W + 26 * Math.sin(Math.min(1, (y - TOP) / 110) * 1.57) + (y - TOP) * .1, y => W + 24 * Math.sin(Math.min(1, (y - TOP) / 110) * 1.57) + (y - TOP) * .03];
+function side(f, h, s) { let d = ''; for (let i = 0; i <= 12; i++) { const y = TOP + (h - TOP) * i / 12; d += `${i ? 'L' : 'M'}${CX + s * f(y)} ${y}`; } return d; }
+function hemD(f, h, wave) { const w = f(h); let d = `M${CX - w} ${h}`; const n = wave || 1; for (let i = 0; i < n; i++) { const a = CX - w + 2 * w * i / n, b = CX - w + 2 * w * (i + 1) / n; d += `Q${(a + b) / 2} ${h + (wave ? 13 : 15)} ${b} ${h}`; } return d; }
+function shape(f, h, wave) { const w = f(h); let d = side(f, h, -1) + hemD(f, h, wave).replace('M', 'L'); for (let i = 12; i >= 0; i--) { const y = TOP + (h - TOP) * i / 12; d += `L${CX + f(y)} ${y}`; } return d + 'Z'; }
+const fill = (c, d, col) => { c.save(); c.fillStyle = col; c.fill(new Path2D(d)); c.restore(); };
+const ring = (x, y, r) => `M${x + r} ${y}A${r} ${r * .96} 0 1 1 ${x + r - .1} ${y - 1}Z`;
+
+function legs(c, h, skin) {
+  for (const s of [-1, 1]) { const x = CX + s * 27;
+    const L = `M${x - 21} ${h - 10}C${x - 25} ${(h + 640) / 2 - 20} ${x - 13} 590 ${x - 10} 652L${x + 11} 652C${x + 13} 590 ${x + 25} ${(h + 640) / 2 - 20} ${x + 21} ${h - 10}Z`;
+    fill(c, L, skin); line(c, `M${x - 21} ${h - 10}C${x - 25} ${(h + 640) / 2 - 20} ${x - 13} 590 ${x - 10} 652`, { w: 2.6, seed: 4 + s }); line(c, `M${x + 21} ${h - 10}C${x + 25} ${(h + 640) / 2 - 20} ${x + 13} 590 ${x + 11} 652`, { w: 2.6, seed: 9 + s });
+    if (h < 560) hatch(c, `M${x + s * 21} ${h}L${x - s * 4} ${h}L${x + s * 3} ${h + 46}L${x + s * 20} ${h + 60}Z`, { gap: 5, seed: 6 });
+    // ballet flat, toe turned out
+    const q = (a, b) => `${x + s * a} ${b}`;
+    const F = `M${q(-13, 648)}C${q(-19, 672)} ${q(-8, 690)} ${q(14, 697)}C${q(38, 704)} ${q(56, 700)} ${q(54, 688)}C${q(50, 674)} ${q(24, 666)} ${q(13, 646)}C${q(10, 668)} ${q(-8, 668)} ${q(-13, 648)}Z`;
+    fill(c, F, skin); line(c, F, { w: 2.4, broken: .1 });
+    const S = `M${q(-15, 662)}C${q(-17, 682)} ${q(-6, 692)} ${q(14, 698)}C${q(38, 705)} ${q(59, 701)} ${q(56, 687)}C${q(52, 677)} ${q(42, 672)} ${q(33, 670)}C${q(31, 684)} ${q(6, 686)} ${q(-15, 662)}Z`;
+    fill(c, S, '#141012'); line(c, S, { w: 2.2, broken: 0 });
+    line(c, `M${q(32, 672)}C${q(22, 660)} ${q(20, 676)} ${q(32, 673)}C${q(42, 660)} ${q(46, 674)} ${q(32, 673)}`, { w: 2.4, broken: 0 });
+    c.save(); c.strokeStyle = c.fillStyle = '#fff'; line(c, `M${q(38, 684)}C${q(43, 684)} ${q(47, 686)} ${q(50, 690)}`, { w: 1.8, broken: 0 }); c.restore(); }
+}
+function top(c) { // tucked-in shirt and waistband
+  const S = `M${CX - 58} 2C${CX - 60} 34 ${CX - 50} 60 ${CX - 54} 82L${CX + 54} 82C${CX + 50} 60 ${CX + 62} 34 ${CX + 58} 2Z`; fill(c, S, '#fff');
+  line(c, `M${CX - 58} 2C${CX - 60} 34 ${CX - 50} 60 ${CX - 54} 80`, { w: 2.8 }); line(c, `M${CX + 58} 2C${CX + 62} 34 ${CX + 50} 60 ${CX + 54} 80`, { w: 2.8, seed: 2 });
+  line(c, `M${CX} 2L${CX + 2} 78`, { w: 2 }); for (const y of [18, 42, 66]) dot(c, CX + 8, y, 2.6);
+  line(c, `M${CX - 40} 78L${CX - 30} 52M${CX - 30} 52L${CX - 22} 78`, { w: 1.8 }); line(c, `M${CX + 30} 78L${CX + 40} 46`, { w: 1.8 });
+  hatch(c, `M${CX + 34} 4L${CX + 58} 2L${CX + 54} 82L${CX + 44} 82Z`, { gap: 5 });
+}
+const band = (c, col) => { const B = `M${CX - 55} 80L${CX + 55} 80L${CX + W + 1} ${TOP + 2}L${CX - W - 1} ${TOP + 2}Z`; fill(c, B, col); line(c, B, { w: 3, broken: .2 }); };
+
+const prints = [
+ (c, h, f) => { // pleats carrying film frames
+  const n = 8; for (let i = 1; i < n; i++) { const u = i / n * 2 - 1; c.save();
+    let d = `M${CX + u * W} ${TOP}L${CX + u * f(h)} ${h + 5}`; line(c, d, { w: 2.4, seed: i, broken: .4 });
+    const v = u + .075; hatch(c, `M${CX + u * W} ${TOP}L${CX + v * W} ${TOP}L${CX + v * f(h)} ${h + 8}L${CX + u * f(h)} ${h + 5}Z`, { gap: 5, angle: .5, seed: i }); c.restore(); }
+  const r = Ink.rng(12); for (let i = 0; i < n; i++) for (let y = 148, k = 0; y < h - 32; y += 50, k++) { const u = (i + .64) / n * 2 - 1, w = f(y) / n * .52, x = CX + u * f(y), hh = 17;
+    const best = i === 4 && k === 1, F = `M${x - w} ${y - hh}L${x + w} ${y - hh}L${x + w * 1.1} ${y + hh}L${x - w * 1.1} ${y + hh}Z`, t = r();
+    if (best) fill(c, F, '#f5b5c8'); line(c, F, { w: 1.7, broken: .15, seed: i * 9 + k });
+    dot(c, x, y - 3, w * .26); hatch(c, `M${x - w * .6} ${y + hh}Q${x} ${y - 8} ${x + w * .6} ${y + hh}Z`, { gap: 3, seed: k + i }); if (t > .6) hatch(c, F, { gap: 5, seed: i + k, cross: t > .85 });
+    if (best) { c.save(); c.strokeStyle = c.fillStyle = '#b3123f'; line(c, `M${x + 25} ${y - 14}C${x + 18} ${y - 38} ${x - 30} ${y - 32} ${x - 29} ${y + 4}C${x - 26} ${y + 38} ${x + 32} ${y + 34} ${x + 29} ${y - 6}C${x + 28} ${y - 22} ${x + 12} ${y - 34} ${x - 6} ${y - 31}`, { w: 3.4, broken: 0 }); c.restore(); } } },
+ (c, h, f) => { // pockets holding the desk objects
+  for (const u of [-.42, .3, .66]) line(c, `M${CX + u * W} ${TOP + 6}Q${CX + u * f(h) * .8} ${(TOP + h) / 2} ${CX + u * f(h)} ${h - 6}`, { w: 1.9, seed: 30 + u * 10 });
+  hatch(c, `M${CX + .6 * W} ${TOP}L${CX + W} ${TOP}L${CX + f(h)} ${h}L${CX + .72 * f(h)} ${h + 6}Z`, { gap: 7, cross: true });
+  for (const s of [-1, 1]) { const x = CX + s * 47, y = 190, o = `M${x - 31} ${y}L${x + 31} ${y}L${x + 32} ${y + 50}Q${x} ${y + 68} ${x - 32} ${y + 50}Z`;
+    if (s < 0) { const g = ring(x, y - 9, 24); fill(c, g, '#f5b5c8'); hatch(c, `M${x} ${y - 33}A24 24 0 0 1 ${x} ${y + 15}Q${x + 14} ${y - 9} ${x} ${y - 33}Z`, { gap: 4, cross: true }); line(c, g, { w: 2.6 }); line(c, `M${x - 14} ${y - 22}Q${x - 2} ${y - 30} ${x} ${y - 16}Q${x - 6} ${y - 8} ${x - 14} ${y - 22}`, { w: 1.8 }); }
+    else { const g = ring(x, y - 8, 25); fill(c, g, '#fff'); line(c, g, { w: 2.6 }); line(c, ring(x, y - 8, 7), { w: 2, broken: 0 }); hatch(c, `M${x} ${y - 8}L${x + 4} ${y - 33}L${x + 24} ${y - 16}Z`, { gap: 3.500 }); }
+    fill(c, o, '#fff'); line(c, o, { w: 2.8, seed: 5 + s }); hatch(c, `M${x + 12} ${y + 2}L${x + 31} ${y}L${x + 32} ${y + 50}L${x + 4} ${y + 60}Z`, { gap: 5 }); }
+  const r = Ink.rng(5); for (let i = 0; i < 80; i++) { const y = 270 + r() * 330, u = r() * 1.7 - .9; if (y < h - 26) line(c, `M${CX + u * f(y)} ${y}l-4 15`, { w: 1.7, broken: 0, seed: i }); } },
+ (c, h, f) => { // graph print, wrap edge and tie
+  const r = Ink.rng(21), N = []; for (let y = 146, k = 0; y < h - 22; y += 56, k++) for (let i = 0; i < 4; i++) { const u = (i + .5 + (k % 2) * .3 - .15) / 4 * 2 - 1; N.push([CX + u * f(y) * .9, y + r() * 18 - 9, k, i]); }
+  for (const a of N) for (const b of N) if (b[2] === a[2] + 1 && Math.abs(b[3] - a[3]) < 2 && r() < .6) line(c, `M${a[0]} ${a[1]}L${b[0]} ${b[1]}`, { w: 1.8, broken: .2, seed: a[2] + b[3] });
+  N.forEach(([x, y, k, i], j) => { const g = ring(x, y, 11); fill(c, g, j % 5 === 2 ? '#141012' : j % 7 === 4 ? '#f5b5c8' : '#fff'); if (j % 3 === 0) hatch(c, g, { gap: 3 }); line(c, g, { w: 2.3, broken: 0, seed: j }); });
+  const E = `M${CX + 30} ${TOP}C${CX + 26} ${(TOP + h) / 2} ${CX - 6} ${h - 60} ${CX - 30} ${h + 9}`; line(c, E, { w: 3.4, broken: .15 });
+  hatch(c, `${E}L${CX - 14} ${h + 9}C${CX + 6} ${h - 60} ${CX + 42} ${(TOP + h) / 2} ${CX + 44} ${TOP}Z`, { gap: 5, cross: true });
+  const T = `M${CX + 48} 94C${CX + 82} 74 ${CX + 92} 104 ${CX + 50} 97C${CX + 62} 124 ${CX + 74} 150 ${CX + 70} 184M${CX + 50} 97C${CX + 50} 130 ${CX + 42} 150 ${CX + 48} 172`; line(c, T.split('M' + (CX + 50))[0], { w: 3 }); line(c, 'M' + (CX + 50) + T.split('M' + (CX + 50))[1], { w: 3 }); },
+ (c, h, f) => { // denim: dense hatch, seams, topstitch
+  hatch(c, shape(f, h), { gap: 6, cross: true, w: 1.1, alpha: .8 }); hatch(c, `M${CX + 30} ${TOP}L${CX + 90} ${TOP}L${CX + 100} ${h}L${CX + 48} ${h}Z`, { gap: 5, angle: .2 });
+  line(c, `M${CX} ${TOP}L${CX} ${h + 6}`, { w: 3.6, broken: .1 }); c.save(); c.strokeStyle = c.fillStyle = '#b3123f';
+  const st = d => { c.save(); c.lineWidth = 2.6; c.setLineDash([8, 5]); c.stroke(new Path2D(d)); c.restore(); };
+  st(`M${CX + 7} ${TOP + 5}L${CX + 7} ${h}`); st(`M${CX - 50} ${TOP + 8}Q${CX - 48} 142 ${CX - 78} 150`); st(`M${CX + 50} ${TOP + 8}Q${CX + 48} 142 ${CX + 78} 150`); st(`M${CX - f(h) + 4} ${h - 13}Q${CX} ${h + 2} ${CX + f(h) - 4} ${h - 13}`); c.restore(); }];
+
+function draw(i, h) { const c = fit(cvs[i], 520, 712), f = cut[i], wave = [16, 0, 0, 0][i], d = shape(f, h, wave), odd = i % 2;
+  c.save(); c.globalAlpha = .9; hatch(c, 'M96 690C160 676 380 676 440 694C400 712 140 712 96 690Z', { gap: 6, angle: .1 }); c.restore();
+  legs(c, h, odd ? '#f5b5c8' : '#fff'); top(c); fill(c, d, '#fff'); c.save(); c.clip(new Path2D(d)); prints[i](c, h, f); c.restore();
+  if (i === 2) { c.save(); line(c, `M${CX + 48} 94C${CX + 88} 70 ${CX + 100} 108 ${CX + 50} 97`, { w: 3.2, broken: 0 }); line(c, `M${CX + 50} 97C${CX + 78} 120 ${CX + 92} 150 ${CX + 88} 190`, { w: 3.2 }); c.restore(); }
+  line(c, side(f, h, -1), { w: 3.6, broken: .35, seed: i + 2 }); line(c, side(f, h, 1), { w: 3.6, broken: .35, seed: i + 5 }); line(c, hemD(f, h, wave), { w: 3.6, broken: .3, seed: i + 8 }); band(c, i === 3 ? '#fff' : '#141012'); }
+let hem = HEMS[1], anim = 0; const all = () => cvs.forEach((_, i) => draw(i, hem));
+$('#hem').oninput = e => { const v = +e.target.value, a = hem, b = HEMS[v], t0 = performance.now(), quick = matchMedia('(prefers-reduced-motion:reduce)').matches; document.body.dataset.hem = v; e.target.setAttribute('aria-valuetext', ['Mini', 'Midi', 'Maxi'][v]); cancelAnimationFrame(anim);
+  const here = now(); (function go(t) { const k = quick ? 1 : Math.max(0, Math.min(1, (t - t0) / 420)); hem = a + (b - a) * (1 - (1 - k) ** 3); if (k < 1) { draw(here, hem); anim = requestAnimationFrame(go); } else all(); })(t0); };
+const run = $('#run'), now = () => Math.round(run.scrollLeft / run.clientWidth);
+const go = i => run.scrollTo({ left: Math.max(0, Math.min(looks.length - 1, i)) * run.clientWidth, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+const mark = () => document.querySelectorAll('#nav button').forEach((b, i) => b.setAttribute('aria-current', i === now()));
+run.addEventListener('scroll', mark); $('#nav').onclick = e => e.target.dataset.i && go(+e.target.dataset.i);
+$('#prev').onclick = () => go(now() - 1); $('#next').onclick = () => go(now() + 1);
+run.addEventListener('keydown', e => { const s = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (s) { e.preventDefault(); go(now() + s); } });
+const ro = new ResizeObserver(all); ro.observe(run); all(); mark();
+}
+</script>
+</body>
+</html>

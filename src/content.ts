@@ -1,0 +1,93 @@
+// Every word on the site lives here. Edit this file to change the copy.
+import type { StaticImageData } from "next/image";
+import flashbackJoin from "../public/img/flashback-join.webp";
+import flashbackBest from "../public/img/flashback-best-shots.webp";
+import flashbackMoment from "../public/img/flashback-moment.webp";
+import nook from "../public/img/nook.webp";
+import task4impact from "../public/img/task4impact.webp";
+import hurricane from "../public/img/hurricane.webp";
+
+export const me = {
+  name: "Tiffany Xiao",
+  intro:
+    "I’m a computer science student at Penn. I build web apps from the database to the last bit of sparkle.",
+  description:
+    "Tiffany Xiao is a computer science student at Penn who builds web apps, front to back.",
+  linkedin: "https://linkedin.com/in/tiffanyjxiao",
+};
+
+export const flashback = {
+  name: "Flashback",
+  line: "A shared album that finds the group’s best photos.",
+  about:
+    "Everyone at the party adds their photos from one link. The ones people like rise to Best Shots, so nobody has to scroll through 1,204 pictures to find the good one.",
+  status: "In progress",
+  stack: "Designed and built solo with Next.js, TypeScript and Supabase",
+  // left, center, right
+  screens: [
+    { src: flashbackJoin, alt: "Flashback’s invitation screen for a Spring Formal album" },
+    { src: flashbackBest, alt: "Flashback’s Best Shots tab: 186 best shots from 1,204 photos" },
+    { src: flashbackMoment, alt: "Flashback picking the best of seven similar photos" },
+  ],
+};
+
+export type Project = {
+  id: string;
+  name: string;
+  line: string;
+  meta: string;
+  image: StaticImageData;
+  alt: string;
+  href?: string;
+};
+
+export const projects: Project[] = [
+  {
+    id: "nook",
+    name: "Nook",
+    line: "A rainy little window for every corner of your life.",
+    meta: "Next.js, Leaflet, Web Audio",
+    image: nook,
+    alt: "Nook’s home page: an arched window over a rainy city at night",
+    href: "https://nook-gray-sigma.vercel.app",
+  },
+  {
+    id: "task4impact",
+    name: "Task4Impact",
+    line: "Describe a project and get a map of who does what.",
+    meta: "React UI, with a Hack4Impact team",
+    image: task4impact,
+    alt: "Task4Impact’s welcome page with a pixel-art train at a station",
+    href: "https://hackintroproject.web.app",
+  },
+  {
+    id: "hurricane",
+    name: "Hurricane damage, from space",
+    line: "A model that reads satellite images and maps the damage.",
+    meta: "Computer vision, MIT Beaver Works",
+    image: hurricane,
+    alt: "Illustration of a town from above, with houses colored by storm damage",
+  },
+];
+
+export const work = [
+  {
+    place: "RTX BBN Technologies",
+    role: "Software engineer intern",
+    when: "2026",
+    did: "Interface components for a guided mode that walks people through complex planning software.",
+  },
+  {
+    place: "MIT Beaver Works",
+    role: "Student researcher",
+    when: "2025",
+    did: "Led a team of eight training a damage-detection model on 4,000+ satellite images.",
+  },
+  {
+    place: "Acton Institute of Computer Science",
+    role: "Programming instructor",
+    when: "2024–26",
+    did: "Taught Scratch online at a nonprofit reaching students in 34 states and 13 countries.",
+  },
+  { place: "Hack4Impact at Penn", role: "Education chair", when: "Now", did: "" },
+];

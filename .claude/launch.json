@@ -1,0 +1,4 @@
+{"version":"0.0.1","configurations":[
+{"name":"portfolio","runtimeExecutable":"npm","runtimeArgs":["run","dev","--","-p","4871"],"port":4871},
+{"name":"mockups","runtimeExecutable":"python3","runtimeArgs":["-m","http.server","4870","--bind","127.0.0.1","--directory","mockups"],"port":4870}
+]}

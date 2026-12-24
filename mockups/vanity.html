@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="sun">
+<head>
+<meta charset="utf-8">
+<title>Dressing room</title>
+<meta name="claude:search" content="Portfolio website mockup set in an illustrated dressing room. Objects on the vanity stand for projects and the mirror shows each one as you reach for it. Sun, star and mirror-ball emojis hang from the ceiling and change the light, with a glitter trail that follows the cursor.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Hedvig+Letters+Serif:opsz@12..24&family=Mr+Dafoe&display=swap">
+<style>
+:root{color-scheme:light;--wall:#f4df94;--floor:#8f2a36;--ink:#2a1420;--soft:#6b4a45;--cherry:#c4202f;--table:#a9bd86;--glass:#dcebee;--sky:#8fc3dc;--cloud:#fdf6e0;--a:#2f56b8;--b:#f3a9a0;--c:#fff8e6;--d:#d98a2b;--bulb:#fffbe9;--tile:#ecd078}
+[data-mode=star]{color-scheme:dark;--wall:#1e2756;--floor:#10142f;--ink:#f3ead6;--soft:#b9bddb;--cherry:#ff6b6b;--table:#3f5a74;--glass:#33427f;--sky:#0c1130;--cloud:#53619e;--a:#5b7be0;--b:#a56a8c;--c:#6b75a8;--d:#c98d3c;--bulb:#ffe08a;--tile:#2c3772}
+[data-mode=disco]{color-scheme:dark;--wall:#5a1430;--floor:#2c0818;--ink:#ffe9dc;--soft:#e0aeb0;--cherry:#ff5a4d;--table:#8c2f4a;--glass:#7f3354;--sky:#2a0a2a;--cloud:#8a2f5a;--a:#2f7f8c;--b:#e0697a;--c:#b9808c;--d:#e08a3a;--bulb:#fff0c0;--tile:#74203f}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;background:var(--wall)}
+body{margin:0;background:var(--wall);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;transition:background .8s,color .8s;overflow-x:clip}
+h1,h2,h3,p{margin:0;font-weight:400}h2,h3{font-family:'Hedvig Letters Serif',Georgia,serif;letter-spacing:-.025em}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1.5px}:focus-visible{outline:2.5px solid var(--cherry);outline-offset:4px;border-radius:8px}
+nav{position:absolute;z-index:2;top:20px;left:clamp(18px,3.4vw,52px);display:flex;gap:28px}
+nav a{min-height:44px;display:grid;place-items:center;text-decoration:none;background:linear-gradient(var(--cherry),var(--cherry)) 0 34px/0 2px no-repeat;transition:background-size .35s}nav a:hover{background-size:100% 2px}
+#room{display:block;width:100%;height:100vh;height:100svh}
+#room *,.bit svg *{transition:fill .8s,stroke .8s}
+.f{stroke:none}.l{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.t{stroke-width:1.7}
+.thing{cursor:pointer}.thing>g{transition:transform .5s cubic-bezier(.3,1.9,.4,1);transform-box:fill-box;transform-origin:50% 100%}
+.thing:hover>g,.thing.on>g{transform:translateY(-9px) rotate(-2.5deg)}
+.emo{cursor:pointer;font-size:84px;text-anchor:middle}.swing:focus-visible{outline:none}.swing:focus-visible text{outline:2.5px solid var(--cherry);outline-offset:2px}.swing{transform-origin:var(--x) -40px}
+.glassy{opacity:0;transition:opacity .45s!important;pointer-events:none}.glassy.on{opacity:1}
+.name{font-family:'Mr Dafoe',cursive;fill:var(--cherry);transition:opacity .35s!important}.away{opacity:0}
+.bulb{fill:var(--bulb)}[data-mode=star] .bulb,[data-mode=disco] .bulb{filter:drop-shadow(0 0 9px #ffd76a)}
+.beam{opacity:0;transition:opacity .9s!important}[data-mode=sun] .beam{opacity:.5}
+.night{opacity:0;transition:opacity .9s!important}[data-mode=star] .night,[data-mode=disco] .night{opacity:1}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.hi{padding:11vh clamp(18px,7vw,120px) 9vh;font:400 clamp(30px,4.3vw,64px)/1.16 'Hedvig Letters Serif',Georgia,serif;letter-spacing:-.03em;text-wrap:balance;max-width:19em}
+.grid{padding:0 clamp(18px,7vw,120px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,5vw,76px) clamp(18px,3vw,44px)}
+.card{text-decoration:none;display:block;scroll-margin-top:30px}.arch{display:block;aspect-ratio:1/1.02;border-radius:50% 50% 0 0/42% 42% 0 0;background:var(--tile);overflow:hidden;position:relative;transition:background .8s}
+.arch img,.arch canvas{position:absolute;left:12%;top:27%;width:114%;height:74%;object-fit:cover;object-position:0 0;border-radius:14px 0 0 0;border:3px solid var(--ink);transition:transform .8s cubic-bezier(.2,.9,.2,1),border-color .8s}
+.card:nth-child(even) .arch :is(img,canvas){left:-26%;border-radius:0 14px 0 0;object-position:100% 0}.card:hover .arch :is(img,canvas){transform:translateY(-5%)}
+.card h3{font-size:clamp(26px,2.7vw,40px);line-height:1.1;margin-top:20px}.card p{margin-top:5px}.card small{font-size:15px;color:var(--soft)}
+section.pad{padding:16vh clamp(18px,7vw,120px) 0}section h2{font-size:clamp(34px,4.4vw,64px);line-height:1.02;margin-bottom:34px}
+.bits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 44px}.bit{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;align-items:center}.bit svg{width:100%;height:130px}.bit h3{font-size:24px}.bit p{color:var(--soft)}
+.job{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) auto;gap:6px 30px;padding:20px 0}.job b{font-weight:600;font-size:19px}.job span{color:var(--soft)}
+#hello{padding-bottom:12vh;text-align:center}#hello h2{font:400 clamp(74px,13vw,210px)/1 'Mr Dafoe',cursive;letter-spacing:0;color:var(--cherry);margin-bottom:26px}
+@media(max-width:760px){#room{height:auto;aspect-ratio:760/860;margin-top:64px}.hi{padding-top:44px;padding-bottom:50px}.grid,.bits{grid-template-columns:minmax(0,1fr)}.bit{grid-template-columns:104px minmax(0,1fr)}.bit svg{height:96px}.job{grid-template-columns:minmax(0,1fr) auto}.job p{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){*,#room *{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav><a href="#projects">Projects</a><a href="#work">Work</a><a href="#hello">Say hello</a></nav>
+<main>
+<h1 style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden">Tiffany Xiao</h1>
+<svg id="room" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" role="group" aria-label="An illustrated dressing room"></svg>
+<p class="hi">I’m a computer science student at Penn who likes software the way I like clothes: well cut, nice to live in, a little bit sparkly.</p>
+<div class="grid" id="projects"></div>
+<section class="pad"><h2>Off the clock</h2><div class="bits"></div></section>
+<section class="pad" id="work"><h2>Work</h2></section>
+<section class="pad" id="hello"><h2>Come over</h2><p>I’m on <a href="https://linkedin.com/in/tiffanyjxiao">LinkedIn</a>.</p></section>
+</main>
+<canvas id="fx" aria-hidden="true"></canvas>
+<script src="site.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], root = document.documentElement, still = matchMedia('(prefers-reduced-motion:reduce)');
+/* Colour sits a few pixels off the line, like a badly registered print. */
+const V = k => `var(--${k})`, art = (fills, lines, fine = '', shade = '') => `<g class="f" transform="translate(5 4)">${fills.map(([k, p]) => `<path d="${p}" fill="${V(k)}"/>`).join('')}</g>${shade ? `<path d="${shade}" fill="url(#hatch)"/>` : ''}<path class="l" d="${lines}"/>${fine ? `<path class="l t" d="${fine}"/>` : ''}`;
+const O = (x, y, r) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`, box = (x, y, w, h) => `M${x} ${y}h${w}v${h}h${-w}z`;
+const draw = {
+  camera: art([['a', box(456, 612, 122, 78)], ['c', box(456, 604, 122, 24)], ['cherry', 'M544 594h20v10h-20z'], ['c', O(517, 655, 29)], ['ink', O(517, 655, 16)]],
+    'M460 604h114q6 0 6 6v74q0 6-6 6h-114q-6 0-6-6v-74q0-6 6-6zM454 630h40M541 630h39M492 604l5-16h40l5 16M546 604v-10h18v10' + O(517, 655, 29) + O(517, 655, 17), O(470, 616, 5) + 'M552 611h18v11h-18zM508 648q6-8 15-5M454 622c-28 12-34 40-24 68', 'M456 632h32v56h-32z'),
+  lamp: art([['d', 'M1083 566l18-86h52l20 86z'], ['cherry', 'M1104 690q0-16 24-16t24 16z'], ['c', 'M1124 566h8v108h-8z']], 'M1083 566l18-86h52l20 86zM1124 566v108M1133 566v108M1102 690q0-16 26-16t26 16z', 'M1112 480l-9 86M1128 480v86M1143 480l10 86M1160 566v34' + O(1160, 604, 4), 'M1140 480h13l20 86h-26z'),
+  globe: art([['sky', O(1038, 612, 40)], ['table', 'M1010 596q12-20 30-12 6 12-8 18 2 16-12 14-12-8-10-20zM1046 620q18-8 24 4-6 20-20 20-10-10-4-24z'], ['d', 'M1012 690q4-14 26-14t26 14z']], O(1038, 612, 40) + 'M1038 660v16M1012 690q4-14 26-14t26 14zM1062 570a50 50 0 0 1-24 90', 'M1010 596q12-20 30-12 6 12-8 18 2 16-12 14-12-8-10-20zM1046 620q18-8 24 4-6 20-20 20-10-10-4-24zM998 612q40 16 80 0', 'M1050 578a40 40 0 0 1 0 70q14-34 0-70z'),
+  train: art([['cherry', 'M640 634h42v42h-42zM682 650h54v26h-54z'], ['a', 'M634 624h54v10h-54z'], ['d', 'M712 630h14v20h-14zM736 664l18 16h-18z'], ['table', 'M578 646h50v30h-50z'], ['c', box(650, 641, 20, 16)], ['ink', O(592, 682, 8) + O(616, 682, 8) + O(654, 682, 8) + O(686, 682, 8) + O(716, 682, 8)]],
+    'M640 676v-42h42v42zM634 634v-10h54v10zM682 650h54v26h-54M712 650v-20h14v20M708 630h22M736 662l18 18h-18M578 676v-30h50v30zM628 668h12' + O(592, 682, 8) + O(616, 682, 8) + O(654, 682, 8) + O(686, 682, 8) + O(716, 682, 8), 'M650 641h20v16h-20zM716 620q-2-14 12-14 4-12 18-6 14-2 12 10', 'M698 652h36v22h-36z'),
+  flats: art([['cherry', 'M692 866C684 848 686 834 694 830C704 846 718 853 740 849C766 846 792 850 802 860Q808 871 796 872H700Q692 872 692 866zM814 866C806 848 808 834 816 830C826 846 840 853 862 849C888 846 914 850 924 860Q930 871 918 872H822Q814 872 814 866z'], ['b', 'M694 830C704 846 718 853 740 849Q716 842 706 829Q698 824 694 830zM816 830C826 846 840 853 862 849Q838 842 828 829Q820 824 816 830z']], 'M692 866C684 848 686 834 694 830C704 846 718 853 740 849C766 846 792 850 802 860Q808 871 796 872H700Q692 872 692 866zM814 866C806 848 808 834 816 830C826 846 840 853 862 849C888 846 914 850 924 860Q930 871 918 872H822Q814 872 814 866zM694 830C704 846 718 853 740 849Q716 842 706 829Q698 824 694 830zM816 830C826 846 840 853 862 849Q838 842 828 829Q820 824 816 830z', 'M748 847c-6-12-18-10-16-2 2 6 10 5 16 2 6-12 18-8 15-1-3 5-9 4-15 1M748 847l-6 9M748 847l8 8M692 866q50 5 112 1M870 847c-6-12-18-10-16-2 2 6 10 5 16 2 6-12 18-8 15-1-3 5-9 4-15 1M870 847l-6 9M870 847l8 8M814 866q50 5 112 1', ''),
+  book: art([['c', 'M262 700l70-22 78 18-70 26z'], ['ink', 'M262 700v10l78 24v-12zM340 722l70-26v10l-70 28z']], 'M262 700l70-22 78 18-70 26zM262 700v10l78 24 70-28v-10M340 722v12', 'M336 679l-2 42M286 702q14-14 26-2 8-12 16-2M356 700l24-8M360 706l28-10M392 672l-46 34-8 3 4-7 46-34z'),
+  skirt: art([['a', 'M1396 300h58l44 300q-70 20-150 0z']], 'M1396 300h58l44 300q-70 20-150 0zM1394 288h62v12h-62zM1425 288v-14q-12-12 4-16', 'M1410 306q-14 150-32 298M1426 306q-2 160-2 306M1440 306q14 150 34 298', 'M1440 304h14l44 296-34 10z')
+};
+const gown = 'M1262 300q8 26 28 28 20-2 28-28l8 66q-8 34 4 70 26 90 34 214-74 22-150 0 10-124 36-214 12-36 4-70z';
+const legs = 'M462 770c0 40 26 52 14 98M486 770c4 40 20 56 6 98h-16M1138 770c0 40-26 52-14 98M1114 770c-4 40-20 56-6 98h16';
+const vb = 'M624 684V368a176 176 0 0 1 352 0V684z', bulbs = [[612, 640], [612, 560], [612, 480], [613, 400], [632, 296], [682, 222], [756, 185], [844, 185], [918, 222], [968, 296], [987, 400], [988, 480], [988, 560], [988, 640]];
+const own = [['flashback', 'camera'], ['nook', 'lamp'], ['task', 'train'], ['storm', 'globe']], P = id => SITE.projects.find(p => p.id === id);
+$('#room').innerHTML = `<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><path d="M0 0V7" stroke="${V('ink')}" stroke-width="2.1" opacity=".6"/></pattern><clipPath id="gl"><path d="${vb}"/></clipPath><clipPath id="gw"><path d="${gown}"/></clipPath>
+<filter id="wob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.6"/></filter></defs>
+<rect x="-600" y="800" width="2800" height="200" fill="${V('floor')}"/><path class="l" d="M-600 800H2200"/>
+<path class="beam" d="M340 250l420 90v420l-300 40H340z" fill="#fff6cf"/>
+<g filter="url(#wob)">
+ ${art([['sky', 'M90 610V360a120 120 0 0 1 240 0V610z'], ['cloud', 'M112 610v-70h44v-30h30v36h40v-58l22-22 22 22v72h42v50z']], 'M90 610V360a120 120 0 0 1 240 0V610zM76 610h268v18H76zM210 240v370M90 372h240M90 490h240', 'M104 610V360a106 106 0 0 1 212 0v250M156 610V510h30v100M226 488v122M236 520h8v14h-8zM256 520h8v14h-8zM236 552h8v14h-8zM256 552h8v14h-8zM166 526h8v12h-8zM166 552h8v12h-8z')}
+ <path class="night f" d="M150 330l3 9 9 3-9 3-3 9-3-9-9-3 9-3zM260 300l3 9 9 3-9 3-3 9-3-9-9-3 9-3zM290 420l2 7 7 2-7 2-2 7-2-7-7-2 7-2zM128 440l2 7 7 2-7 2-2 7-2-7-7-2 7-2z" fill="#fff"/>
+ ${art([['d', 'M256 734h160v14H256z']], 'M256 734h160v14H256zM276 748l-16 112M396 748l16 112M268 806h136', '')}${draw.book}
+ <path class="l" d="M1226 860l18-600M1548 860l-18-600M1236 260h302M1206 862h52M1522 862h52"/>
+ <path d="${gown}" class="f" fill="${V('d')}"/><g clip-path="url(#gw)" id="sq"></g><path class="l" d="${gown}M1262 300q-2-20 28-34 30 14 28 34M1290 266q-12-12 2-18"/>${draw.skirt}
+ ${art([['table', 'M440 690h720v26H440zM470 716h660v54H470z'], ['table', 'M462 770h24q8 50 6 98h-16q8-46-14-98zM1138 770h-24q-8 50-6 98h16q-8-46 14-98z']], 'M440 690h720v26H440zM470 716v54h660v-54M690 716v54M910 716v54' + legs, O(580, 743, 6) + O(800, 743, 6) + O(1020, 743, 6) + 'M482 726h196v34h-196zM702 726h196v34h-196zM922 726h196v34h-196z', 'M470 716h660v11h-660z')}
+ ${draw.flats}
+ ${art([['d', 'M600 690V368a200 200 0 0 1 400 0V690z'], ['glass', vb]], 'M600 690V368a200 200 0 0 1 400 0V690z' + vb, '')}
+</g>
+<g clip-path="url(#gl)"><g id="self"><path d="M640 560L900 200h44L640 624zM640 660L960 220v40L664 684h-24z" fill="#fff" opacity=".22"/><g filter="url(#wob)" transform="rotate(-9 800 430)"><text class="name" text-anchor="middle"><tspan x="792" y="432" font-size="118">Tiffany</tspan><tspan x="836" y="552" font-size="118">Xiao</tspan></text></g></g>
+ ${own.map(([id]) => `<g class="glassy" data-p="${id}"><image x="624" y="192" width="352" height="492" preserveAspectRatio="${id === 'nook' ? 'xMinYMid' : id === 'task' ? 'xMinYMid' : 'xMidYMid'} slice" ${P(id).img ? `href="${P(id).img}"` : 'data-map'}/><rect x="624" y="566" width="352" height="54" fill="${V('cherry')}"/><text x="800" y="601" text-anchor="middle" font-family="Figtree" font-weight="600" font-size="23" fill="var(--wall)">${id === 'storm' ? 'Hurricane damage' : P(id).name}</text></g>`).join('')}</g>
+<g filter="url(#wob)">${bulbs.map(([x, y]) => `<circle class="bulb" cx="${x}" cy="${y}" r="10" stroke="var(--ink)" stroke-width="2.6"/>`).join('')}</g>
+${own.map(([id, k]) => `<g class="thing" tabindex="0" role="button" data-p="${id}" aria-label="Show ${P(id).name} in the mirror"><path d="${{ camera: box(440, 580, 140, 112), lamp: box(1082, 474, 92, 218), train: box(586, 600, 172, 92), globe: box(992, 562, 88, 130) }[k]}" fill="transparent"/><g filter="url(#wob)">${draw[k]}</g></g>`).join('')}
+${[['sun', '🌞', 484, 330, 'Morning light'], ['star', '⭐️', 596, 200, 'Night light'], ['disco', '🪩', 1112, 300, 'Disco light']].map(([m, e, x, y, n]) => `<g class="swing" style="--x:${x}px" data-m="${m}" tabindex="0" role="button" aria-label="${n}"><path class="l t" d="M${x} -400V${y - 66}"/><text class="emo" x="${x}" y="${y}">${e}</text></g>`).join('')}`;
+// sequins on the dress
+let sq = ''; for (let j = 0; j < 34; j++) for (let i = 0; i < 16; i++) sq += `<circle cx="${1208 + i * 11 + (j % 2) * 5.5}" cy="${300 + j * 11}" r="5.4" fill="#fff" opacity="${(((i * 7 + j * 13 + i * j) % 10) / 13).toFixed(2)}"/>`; $('#sq').innerHTML = sq;
+
+const col = ['camera', 'book', 'flats', 'skirt'], crop = { flats: '680 800 250 100', skirt: '1330 250 190 380', book: '245 655 180 95', camera: '420 570 180 130' };
+const facts = { camera: ['35mm film', 'Waiting a week to see if it came out.'], book: ['Sketchbooks that lie flat', 'Creamy paper and a very juicy black pen.'], flats: ['Ballet flats', 'With basically everything.'], skirt: ['The midi skirt', 'Best invention since the for loop.'] };
+$('.bits').innerHTML = col.map(k => `<div class="bit"><svg viewBox="${crop[k]}" aria-hidden="true"><g filter="url(#wob)">${draw[k]}</g></svg><div><h3>${facts[k][0]}</h3><p>${facts[k][1]}</p></div></div>`).join('');
+$('#projects').innerHTML = SITE.projects.map(p => { const t = p.href ? 'a' : 'article'; return `<${t} class="card" id="${p.id}" ${p.href ? `href="${p.href}"` : ''}><span class="arch">${SITE.cover(p)}</span><h3>${p.name}</h3><p>${p.line}</p><small>${p.meta}</small></${t}>`; }).join('');
+SITE.storm(); $('[data-map]').setAttribute('href', $('[data-storm]').toDataURL('image/jpeg', .85));
+$('#work').insertAdjacentHTML('beforeend', SITE.work.map(([a, b, c, d]) => `<div class="job"><b>${a}</b><p>${b}${d ? `<br><span>${d}</span>` : ''}</p><span>${c}</span></div>`).join(''));
+
+/* ---------- reach for something and the mirror shows it ---------- */
+let timer; function show(id) { clearTimeout(timer); $$('.glassy').forEach(g => g.classList.toggle('on', g.dataset.p === id)); $$('.thing').forEach(g => g.classList.toggle('on', g.dataset.p === id)); $('#self').classList.toggle('away', !!id); $('#self').style.opacity = id ? 0 : 1; }
+$$('.thing').forEach(g => { const id = g.dataset.p, go = () => $('#' + id).scrollIntoView(); g.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { show(id); burst(e.clientX, e.clientY, 16); } }); g.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') timer = setTimeout(show, 900); }); g.addEventListener('focus', () => show(id)); let was; g.addEventListener('pointerdown', e => { was = e.pointerType !== 'mouse' && !g.classList.contains('on'); }); g.addEventListener('click', e => { if (was) { show(id); burst(e.clientX, e.clientY, 16); } else go(); was = false; }); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }); });
+const swings = $$('.swing').map((g, i) => ({ g, a: 0, v: 0, i }));
+function light(m) { root.dataset.mode = m; mode = m; }
+swings.forEach(s => { const hit = e => { light(s.g.dataset.m); s.v += 2.4; const b = s.g.lastChild.getBoundingClientRect(); burst(b.x + b.width / 2, b.y + b.height / 2, 34); }; s.g.addEventListener('click', hit); s.g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); hit(); } }); s.g.addEventListener('pointerenter', () => { s.v += .8; }); });
+
+/* ---------- glitter ---------- */
+const fx = $('#fx'), c = fx.getContext('2d'); let W, H, bits = [], mode = 'sun', last = null, glow = 0; const beams = Array.from({ length: 170 }, () => [Math.random() * 6.283, Math.random() * 1.9 - .5, Math.random(), Math.random() * 3 | 0]);
+const size = () => { const k = Math.min(devicePixelRatio || 1, 2); W = root.clientWidth; H = innerHeight; fx.width = W * k; fx.height = H * k; c.setTransform(k, 0, 0, k, 0, 0); $('#room').setAttribute('viewBox', W <= 760 ? '420 40 760 860' : '0 0 1600 900'); }; size(); addEventListener('resize', size);
+const glint = { sun: ['#c4202f', '#ffffff', '#2f56b8', '#e08a1c'], star: ['#ffffff', '#ffe08a', '#aebcff', '#ffffff'], disco: ['#ffffff', '#ffd1b0', '#ff7a66', '#9fe8ea'] };
+function burst(x, y, n) { if (still.matches) return; for (let i = 0; i < n; i++) { const a = Math.random() * 6.283, s = 1 + Math.random() * 4; bits.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 1.5, l: 1, s: 3 + Math.random() * 9, c: glint[mode][i % 4], r: Math.random() * 9 }); } }
+addEventListener('pointermove', e => { if (still.matches || e.pointerType !== 'mouse') return; if (last && Math.hypot(e.clientX - last[0], e.clientY - last[1]) < 13) return; last = [e.clientX, e.clientY]; bits.push({ x: e.clientX, y: e.clientY, vx: Math.random() - .5, vy: Math.random() * .6, l: 1, s: 3 + Math.random() * 7, c: glint[mode][Math.random() * 4 | 0], r: Math.random() * 9 }); });
+function frame(t) {
+  c.clearRect(0, 0, W, H); glow += ((mode === 'disco' ? .5 : 0) - glow) * .05;
+  if (glow > .01) { const b = $('[data-m=disco] text').getBoundingClientRect(), bx = b.x + b.width / 2, by = b.y + b.height / 2; for (const [a, e, s, k] of beams) { const q = a + t * .00022, z = Math.cos(q); if (z < 0) continue; const x = bx + Math.sin(q) * W * 1.05, y = by + e * H; if (Math.hypot(x - bx, y - by) < 60) continue; c.globalAlpha = glow * z; c.fillStyle = ['#fff', '#ffd1b0', '#ff9d8c'][k]; c.beginPath(); c.ellipse(x, y, 4 + s * 5 + Math.abs(Math.sin(q)) * 6, 4 + s * 4, 0, 0, 7); c.fill(); } }
+  bits = bits.filter(p => p.l > 0); for (const p of bits) { p.x += p.vx; p.y += p.vy; p.vy += .07; p.vx *= .98; p.l -= .019; const s = p.s * (.4 + .6 * Math.abs(Math.sin(p.l * 9 + p.r))); c.globalAlpha = Math.min(1, p.l * 1.6); c.fillStyle = p.c; c.beginPath(); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, r = i % 2 ? s * .22 : s; c.lineTo(p.x + Math.cos(a) * r, p.y + Math.sin(a) * r); } c.fill(); }
+  c.globalAlpha = 1; for (const s of swings) { s.v += -s.a * .012; s.v *= .985; s.a += s.v * .5; s.g.style.transform = `rotate(${(s.a + Math.sin(t / 1500 + s.i * 2) * .7).toFixed(2)}deg)`; } if (!still.matches) requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

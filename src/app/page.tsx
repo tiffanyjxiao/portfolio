@@ -1,0 +1,55 @@
+import Disco from "@/components/Disco";
+import Flashback from "@/components/Flashback";
+import ProjectCard from "@/components/ProjectCard";
+import { me, projects, work } from "@/content";
+
+export default function Home() {
+  return (
+    <>
+      <a className="skip" href="#projects">
+        Skip to projects
+      </a>
+      <Disco />
+      <main>
+        <section id="open">
+          <div className="stage">
+            <div id="name">
+              <h1>{me.name}</h1>
+              <p>{me.intro}</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="projects" className="wrap" aria-label="Projects">
+          <Flashback />
+          <div className="cards">
+            {projects.map((p) => (
+              <ProjectCard key={p.id} project={p} />
+            ))}
+          </div>
+        </section>
+
+        <section id="work" className="wrap">
+          <h2>Work</h2>
+          <ul>
+            {work.map((job) => (
+              <li key={job.place}>
+                <h3>{job.place}</h3>
+                <span>{job.when}</span>
+                <p>{job.role}</p>
+                {job.did && <p className="soft">{job.did}</p>}
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section id="hello" className="wrap">
+          <h2>Save me a dance</h2>
+          <p>
+            Or just find me on <a href={me.linkedin}>LinkedIn</a>.
+          </p>
+        </section>
+      </main>
+    </>
+  );
+}
