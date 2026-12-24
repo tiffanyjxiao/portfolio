@@ -7,17 +7,10 @@ export default function ProjectCard({ project: p }: { project: Project }) {
   const inside = (
     <>
       <div className="shot">
-        {p.image === "gradient" ? (
-          <div className="gradient" />
-        ) : p.image === "train" ? (
-          <TrainPanel label={p.alt ?? p.name} />
+        {p.image === "train" ? (
+          <TrainPanel label={p.alt} />
         ) : (
-          <Image src={p.image} alt={p.alt ?? ""} sizes="(max-width: 820px) 100vw, 33vw" quality={88} placeholder="blur" />
-        )}
-        {p.status && (
-          <Glass className="tag status" bezel={16} bend={44} blur={3}>
-            {p.status}
-          </Glass>
+          <Image src={p.image} alt={p.alt} sizes="(max-width: 820px) 100vw, 460px" quality={88} placeholder="blur" />
         )}
         {p.href && (
           <Glass className="tag" bezel={16} bend={44} blur={3}>

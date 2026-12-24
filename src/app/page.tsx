@@ -27,7 +27,11 @@ export default function Home() {
             <div id="name">
               <h1>{me.name}</h1>
               <p>
-                {me.intro}
+                <span className="intro">
+                  <span>{me.intro[0]}</span>
+                  <span className="dot"> • </span>
+                  <span>{me.intro[1]}</span>
+                </span>
                 <span className="reach">
                   {me.reach} <Links />
                 </span>

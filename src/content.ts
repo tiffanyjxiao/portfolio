@@ -7,10 +7,11 @@ import hurricane from "../public/img/hurricane.webp";
 
 export const me = {
   name: "Tiffany Xiao",
-  intro: "I’m a computer science student at Penn.",
+  // side by side with a dot between them, or stacked on phones
+  intro: ["Computer Science @ UPenn", "Building software with people at the center"],
   reach: "Reach me at:",
   description:
-    "Tiffany Xiao is a computer science student at Penn who builds web apps, front to back.",
+    "Tiffany Xiao studies computer science at Penn and builds software with people at the center.",
   linkedin: "https://www.linkedin.com/in/tiffanyjxiao",
   github: "https://github.com/tiffanyjxiao",
   email: "tiffanyx@engineering.upenn.edu",
@@ -36,24 +37,13 @@ export type Project = {
   name: string;
   line: string;
   meta: string;
-  /** a picture, Task4Impact's animated panel, or a plain gradient */
-  image: StaticImageData | "train" | "gradient";
-  /** describes the picture; not needed for a gradient */
-  alt?: string;
-  /** a small label on the picture, for projects without a link */
-  status?: string;
+  /** a picture or Task4Impact's animated panel */
+  image: StaticImageData | "train";
+  alt: string;
   href?: string;
 };
 
 export const projects: Project[] = [
-  {
-    id: "nook",
-    name: "Nook",
-    line: "A rainy little window for every corner of your life.",
-    meta: "Next.js, Leaflet, Web Audio",
-    image: "gradient",
-    status: "In progress",
-  },
   {
     id: "task4impact",
     name: "Task4Impact",
