@@ -71,7 +71,7 @@ export default function Home() {
           </ul>
         </section>
 
-        <section id="hello" className="wrap">
+        <section id="contact" className="wrap">
           <h2>{goodbye.title}</h2>
           <p>{goodbye.line}</p>
           <Links named />

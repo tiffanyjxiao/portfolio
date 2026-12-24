@@ -56,7 +56,7 @@ export default function Disco() {
       <nav id="bar" className="glass off" ref={bar} aria-label="Main">
         <a href="#projects">Projects</a>
         <a href="#work">Work</a>
-        <a href="#hello">Hello</a>
+        <a href="#contact">Contact</a>
       </nav>
       <div id="moods" className="glass off" ref={moods}>
         <Moods />

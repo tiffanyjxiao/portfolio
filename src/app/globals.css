@@ -94,7 +94,7 @@ h1 { font-size: 13vw; line-height: 0.92; letter-spacing: -0.065em; white-space: 
 .js:not(.ready) #name { opacity: 0; }
 /* the name is see-through until the ball opens, so its links shouldn't be clickable yet */
 .js:not(.ready) #name .links, #name.unseen .links { visibility: hidden; }
-#hello p { font-size: clamp(22px, 2vw, 30px); letter-spacing: -0.02em; }
+#contact p { font-size: clamp(22px, 2vw, 30px); letter-spacing: -0.02em; }
 .reach { display: block; }
 .links { display: inline-flex; vertical-align: middle; }
 .links a { min-width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none; transition: color 0.25s; }
@@ -204,7 +204,7 @@ h1 { font-size: 13vw; line-height: 0.92; letter-spacing: -0.065em; white-space: 
 @keyframes t4i-rod { 50% { transform: translateY(2px); } }
 @keyframes t4i-puff { 0% { opacity: 0; transform: scale(0.5); } 12% { opacity: 0.95; } 100% { opacity: 0; transform: translate(18px, -22px) scale(1.6); } }
 
-/* ---------- work and hello ---------- */
+/* ---------- work and contact ---------- */
 #work { display: grid; grid-template-columns: minmax(0, 0.5fr) minmax(0, 1fr); gap: 24px clamp(24px, 4vw, 64px); padding-top: clamp(100px, 20vh, 200px); scroll-margin-top: -40px; }
 #work h2 { font-size: clamp(40px, 5vw, 76px); line-height: 1; letter-spacing: -0.05em; }
 #work li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 24px; padding: 20px 0; border-top: 1px solid var(--line); }
@@ -217,8 +217,8 @@ h1 { font-size: 13vw; line-height: 0.92; letter-spacing: -0.065em; white-space: 
 #personal a { transition: color 0.25s; }
 #personal a:hover { color: var(--hot); }
 #personal h3 { font-size: clamp(30px, 3.4vw, 52px); line-height: 1.15; letter-spacing: -0.045em; }
-#hello { min-height: 92svh; display: grid; align-content: center; justify-items: center; gap: 24px; text-align: center; }
-#hello h2 { font-size: clamp(54px, 10.4vw, 168px); line-height: 0.9; letter-spacing: -0.065em; }
+#contact { min-height: 92svh; display: grid; align-content: center; justify-items: center; gap: 24px; text-align: center; }
+#contact h2 { font-size: clamp(54px, 10.4vw, 168px); line-height: 0.9; letter-spacing: -0.065em; }
 
 /* things drift a little as you scroll, in browsers that can tie motion to scrolling */
 @media (prefers-reduced-motion: no-preference) {
@@ -253,7 +253,7 @@ h1 { font-size: 13vw; line-height: 0.92; letter-spacing: -0.065em; white-space: 
   #task4impact .shot { aspect-ratio: 4 / 5; }
   .shot img { object-position: 50% 30%; }
   #work, #personal { grid-template-columns: minmax(0, 1fr); }
-  #hello { padding-bottom: 80px; }
+  #contact { padding-bottom: 80px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
