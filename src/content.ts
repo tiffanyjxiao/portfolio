@@ -3,8 +3,6 @@ import type { StaticImageData } from "next/image";
 import flashbackJoin from "../public/img/flashback-join.webp";
 import flashbackBest from "../public/img/flashback-best-shots.webp";
 import flashbackMoment from "../public/img/flashback-moment.webp";
-import nook from "../public/img/nook.webp";
-import task4impact from "../public/img/task4impact.webp";
 import hurricane from "../public/img/hurricane.webp";
 
 export const me = {
@@ -38,8 +36,12 @@ export type Project = {
   name: string;
   line: string;
   meta: string;
-  image: StaticImageData;
-  alt: string;
+  /** a picture, Task4Impact's animated panel, or a plain gradient */
+  image: StaticImageData | "train" | "gradient";
+  /** describes the picture; not needed for a gradient */
+  alt?: string;
+  /** a small label on the picture, for projects without a link */
+  status?: string;
   href?: string;
 };
 
@@ -49,16 +51,15 @@ export const projects: Project[] = [
     name: "Nook",
     line: "A rainy little window for every corner of your life.",
     meta: "Next.js, Leaflet, Web Audio",
-    image: nook,
-    alt: "Nook’s home page: an arched window over a rainy city at night",
-    href: "https://nook-gray-sigma.vercel.app",
+    image: "gradient",
+    status: "In progress",
   },
   {
     id: "task4impact",
     name: "Task4Impact",
     line: "Describe a project and get a map of who does what.",
     meta: "React UI, with a Hack4Impact team",
-    image: task4impact,
+    image: "train",
     alt: "Task4Impact’s welcome page with a pixel-art train at a station",
     href: "https://hackintroproject.web.app",
   },
@@ -68,7 +69,7 @@ export const projects: Project[] = [
     line: "A model that reads satellite images and maps the damage.",
     meta: "Computer vision, MIT Beaver Works",
     image: hurricane,
-    alt: "Illustration of a town from above, with houses colored by storm damage",
+    alt: "A coastal neighborhood from above after a hurricane: splintered houses, stranded boats and torn roofs",
   },
 ];
 
@@ -100,7 +101,7 @@ export const personal = {
   hobbies: [
     { name: "Fashion", note: "Ballet flats and midi skirts" },
     { name: "Sketching", note: "Textured sketchbooks and juicy black pens" },
-    { name: "Photography", note: "35mm film" },
+    { name: "Photography", note: "Canon SX740 HS / Fujifilm QuickSnap (35mm)" },
     { name: "Architecture", note: "Watching Architectural Digest on YouTube" },
     { name: "Literature", note: "Current favorite: *The Correspondent*" },
   ],

@@ -1,12 +1,24 @@
 import Image from "next/image";
 import type { Project } from "@/content";
 import Glass from "./Glass";
+import TrainPanel from "./TrainPanel";
 
 export default function ProjectCard({ project: p }: { project: Project }) {
   const inside = (
     <>
       <div className="shot">
-        <Image src={p.image} alt={p.alt} sizes="(max-width: 820px) 100vw, 33vw" quality={88} placeholder="blur" />
+        {p.image === "gradient" ? (
+          <div className="gradient" />
+        ) : p.image === "train" ? (
+          <TrainPanel label={p.alt ?? p.name} />
+        ) : (
+          <Image src={p.image} alt={p.alt ?? ""} sizes="(max-width: 820px) 100vw, 33vw" quality={88} placeholder="blur" />
+        )}
+        {p.status && (
+          <Glass className="tag status" bezel={16} bend={44} blur={3}>
+            {p.status}
+          </Glass>
+        )}
         {p.href && (
           <Glass className="tag" bezel={16} bend={44} blur={3}>
             Open {p.name}

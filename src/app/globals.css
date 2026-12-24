@@ -156,9 +156,53 @@ h1 { font-size: 13vw; line-height: 0.92; letter-spacing: -0.065em; white-space: 
 .card .small, .soft { color: var(--soft); }
 .glass.tag { position: absolute; left: 14px; bottom: 14px; --r: 24px; --tint: #10181c70; height: 48px; padding: 0 20px; display: flex; align-items: center; gap: 10px; font-weight: 600; color: #fff; }
 @media (hover: hover) {
-  .tag { transform: translateY(80px); transition: transform 0.6s cubic-bezier(0.3, 1.35, 0.45, 1); }
-  .card:hover .tag, .card:focus-visible .tag { transform: none; }
+  .tag:not(.status) { transform: translateY(80px); transition: transform 0.6s cubic-bezier(0.3, 1.35, 0.45, 1); }
+  .card:hover .tag:not(.status), .card:focus-visible .tag:not(.status) { transform: none; }
 }
+
+/* ---------- Task4Impact's panel: sizes are in --u, so it scales with the card ---------- */
+.shot { container-type: inline-size; }
+/* follows the color scheme: glow, side light, then top to bottom */
+.gradient { --g1: #ff8f66; --g2: #7fd6cd; --g3: #0f5559; --g4: #2f9696; position: absolute; inset: 0; background: radial-gradient(95% 55% at 74% 106%, var(--g1), transparent 74%), radial-gradient(85% 60% at 6% 62%, var(--g2), transparent 76%), linear-gradient(170deg, var(--g3), var(--g4)); }
+[data-mood="moon"] .gradient { --g1: #ffd48a; --g2: #7f8fe0; --g3: #1c2766; --g4: #6a5aa6; }
+[data-mood="sun"] .gradient { --g1: #f5a883; --g2: #fff3cf; --g3: #7fb6c9; --g4: #f0d9bd; }
+.t4i { --u: calc(100cqw / 480); position: absolute; inset: 0; overflow: hidden; padding: calc(34 * var(--u)) calc(30 * var(--u)); background: #2958a3; color: #e4ecf7; font-family: var(--font-plex), sans-serif; }
+.t4i-title { font: 700 calc(42 * var(--u)) / 1.08 var(--font-display), sans-serif; letter-spacing: -0.02em; color: #fff; }
+.t4i-text { font-size: calc(18 * var(--u)); line-height: 1.55; margin-top: calc(16 * var(--u)); }
+.t4i-stops { position: relative; display: grid; gap: calc(14 * var(--u)); margin-top: calc(22 * var(--u)); padding-left: calc(34 * var(--u)); font-size: calc(16 * var(--u)); line-height: calc(24 * var(--u)); }
+.t4i-stops span { position: relative; }
+.t4i-stops span::before { content: ""; box-sizing: border-box; position: absolute; z-index: 1; left: calc(-34 * var(--u)); top: calc(5 * var(--u)); width: calc(14 * var(--u)); height: calc(14 * var(--u)); border: calc(3 * var(--u)) solid #fff; border-radius: 50%; background: #80ded9; }
+.t4i-stops span:nth-child(3)::before { border-color: #80ded9; background: #2958a3; }
+.t4i-stops span:not(:nth-child(3))::after { content: ""; position: absolute; left: calc(-29 * var(--u)); top: calc(12 * var(--u)); width: calc(4 * var(--u)); height: calc(38 * var(--u)); background: #80ded9; }
+.t4i-stops span:nth-child(2)::after { background: radial-gradient(circle closest-side, #80ded9 92%, transparent) 0 0 / 100% calc(7.6 * var(--u)); }
+.t4i-stops i { position: absolute; z-index: 2; left: calc(2 * var(--u)); top: calc(3 * var(--u)); width: calc(10 * var(--u)); height: calc(18 * var(--u)); border: calc(2 * var(--u)) solid #14202e; border-radius: calc(3 * var(--u)); background: linear-gradient(#fff 0 20%, #129ea5 20% 50%, #fff 50%); }
+/* the ground runs on below the track, so the "Open" label has somewhere to land */
+.t4i-scene { position: absolute; left: calc(-40 * var(--u)); bottom: 0; width: calc(560 * var(--u)); padding-bottom: calc(70 * var(--u)); background: linear-gradient(#1e4280, #1e4280) bottom / 100% calc(72 * var(--u)) no-repeat; }
+.t4i-scene svg { display: block; width: 100%; }
+.t4i-train { position: absolute; left: calc(196 * var(--u)); bottom: calc(91 * var(--u)); width: calc(240 * var(--u)); }
+.t4i-train svg { transform: scaleX(-1); overflow: visible; }
+.t4i-spin-b, .t4i-puff { opacity: 0; }
+.t4i-puff { transform-box: fill-box; transform-origin: 50% 50%; }
+@media (prefers-reduced-motion: no-preference) {
+  .running .t4i-train { animation: t4i-trip 5s infinite; }
+  .running .t4i-stops i { animation: t4i-ride 5s steps(20) infinite; }
+  .running .t4i-spin-a { animation: t4i-frame-a 0.4s step-end infinite; }
+  .running .t4i-spin-b { animation: t4i-frame-b 0.4s step-end infinite; }
+  .running .t4i-rod { animation: t4i-rod 0.4s step-end infinite; }
+  .running .t4i-puff { animation: t4i-puff 1.8s steps(9) infinite; }
+}
+/* out to the right, then back in from the left */
+@keyframes t4i-trip {
+  0%, 4% { transform: none; animation-timing-function: ease-in; }
+  46% { transform: translateX(calc(420 * var(--u))); animation-timing-function: step-end; }
+  50% { transform: translateX(calc(-420 * var(--u))); animation-timing-function: ease-out; }
+  94%, 100% { transform: none; }
+}
+@keyframes t4i-ride { to { top: calc(100% - 21 * var(--u)); } }
+@keyframes t4i-frame-a { 0% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes t4i-frame-b { 0% { opacity: 0; } 50%, 100% { opacity: 1; } }
+@keyframes t4i-rod { 50% { transform: translateY(2px); } }
+@keyframes t4i-puff { 0% { opacity: 0; transform: scale(0.5); } 12% { opacity: 0.95; } 100% { opacity: 0; transform: translate(18px, -22px) scale(1.6); } }
 
 /* ---------- work and hello ---------- */
 #work { display: grid; grid-template-columns: minmax(0, 0.5fr) minmax(0, 1fr); gap: 24px clamp(24px, 4vw, 64px); padding-top: clamp(100px, 20vh, 200px); scroll-margin-top: -40px; }
@@ -204,6 +248,7 @@ h1 { font-size: 13vw; line-height: 0.92; letter-spacing: -0.065em; white-space: 
   .cards { grid-template-columns: minmax(0, 1fr); gap: 48px; }
   .card:nth-child(n) { margin-top: 0; }
   .shot { aspect-ratio: 1; }
+  #task4impact .shot { aspect-ratio: 4 / 5; }
   .shot img { object-position: 50% 30%; }
   #work, #personal { grid-template-columns: minmax(0, 1fr); }
   #hello { padding-bottom: 80px; }
