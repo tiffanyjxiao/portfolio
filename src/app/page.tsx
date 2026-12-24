@@ -4,9 +4,15 @@ import Links from "@/components/Links";
 import ProjectCard from "@/components/ProjectCard";
 import { goodbye, me, personal, projects, work } from "@/content";
 
-/** Turns "a *b* c" into a, italic b, c. */
-const italics = (text: string) =>
-  text.split("*").map((part, i) => (i % 2 ? <em key={i}>{part}</em> : part));
+/** Turns *words* into italics and [words](address) into a link. */
+function rich(text: string): React.ReactNode {
+  return text.split(/(\[[^\]]+\]\([^)]+\)|\*[^*]+\*)/).map((part, i) => {
+    const link = part.match(/^\[(.+)\]\((.+)\)$/);
+    if (link) return <a key={i} href={link[2]}>{rich(link[1])}</a>;
+    if (/^\*.+\*$/.test(part)) return <em key={i}>{part.slice(1, -1)}</em>;
+    return part;
+  });
+}
 
 export default function Home() {
   return (
@@ -59,7 +65,7 @@ export default function Home() {
             {personal.hobbies.map((h) => (
               <li key={h.name}>
                 <h3>{h.name}</h3>
-                {h.note && <p className="soft">{italics(h.note)}</p>}
+                {h.note && <p className="soft">{rich(h.note)}</p>}
               </li>
             ))}
           </ul>

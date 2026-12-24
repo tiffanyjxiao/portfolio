@@ -97,13 +97,13 @@ export const work = [
 
 export const personal = {
   title: "Off the clock",
-  // `note` is optional. Put *stars* around words to make them italic.
+  // `note` is optional. *Stars* make italics, and links are [words](https://address).
   hobbies: [
     { name: "Fashion", note: "Ballet flats and midi skirts" },
     { name: "Sketching", note: "Textured sketchbooks and juicy black pens" },
     { name: "Photography", note: "Canon SX740 HS / Fujifilm QuickSnap (35mm)" },
-    { name: "Architecture", note: "Watching Architectural Digest on YouTube" },
-    { name: "Literature", note: "Current favorite: *The Correspondent*" },
+    { name: "Literature", note: "Current favorite: [*The Correspondent*](https://www.goodreads.com/en/book/show/223001257-the-correspondent)" },
+    { name: "Architecture", note: "Watching [Architectural Digest](https://www.youtube.com/@Archdigest)" },
   ],
 };
 
