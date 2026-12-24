@@ -3,7 +3,7 @@ import { Figtree } from "next/font/google";
 import { me } from "@/content";
 import "./globals.css";
 
-const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree" });
+const figtree = Figtree({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-figtree" });
 
 export const metadata: Metadata = {
   title: me.name,
@@ -20,7 +20,7 @@ export const viewport: Viewport = {
 
 // Runs before the first paint, so the page opens in the last color scheme picked
 // and the name isn't flashed before the ball is ready.
-const early = `(function(){var r=document.documentElement;r.classList.add("js");try{var m=localStorage.getItem("mood");if(m==="sun"||m==="star"||m==="disco")r.dataset.mood=m}catch(e){}})()`;
+const early = `(function(){var r=document.documentElement;r.classList.add("js");try{var m=localStorage.getItem("mood");if(m==="sun"||m==="moon"||m==="disco")r.dataset.mood=m}catch(e){}})()`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

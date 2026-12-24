@@ -12,24 +12,27 @@ export default function Disco() {
   const dock = useRef<HTMLDivElement>(null);
   const cue = useRef<HTMLAnchorElement>(null);
   const bar = useRef<HTMLElement>(null);
+  const moods = useRef<HTMLDivElement>(null);
   const disco = useRef<{ enter(): void; stop(): void } | null>(null);
 
   useEffect(() => {
     const offDock = liquidGlass(dock.current!, { bezel: 26, bend: 70, blur: 1.2 });
     const offBar = liquidGlass(bar.current!, { bezel: 20, bend: 54, blur: 4 });
+    const offMoods = liquidGlass(moods.current!, { bezel: 20, bend: 54, blur: 4 });
     let gone = false;
     import("@/lib/disco/scene")
       .then(({ startDisco }) => {
         if (gone) return;
         disco.current = startDisco({
           behind: behind.current!, front: front.current!, grab: grab.current!,
-          dock: dock.current!, cue: cue.current!, bar: bar.current!,
+          dock: dock.current!, cue: cue.current!, bar: bar.current!, moods: moods.current!,
         });
       })
       .catch(() => {
         // No 3D here: drop the opening and show the page.
         document.documentElement.classList.replace("js", "flat");
         bar.current?.classList.remove("off");
+        moods.current?.classList.remove("off");
       });
     return () => {
       gone = true;
@@ -37,13 +40,14 @@ export default function Disco() {
       disco.current = null;
       offDock();
       offBar();
+      offMoods();
     };
   }, []);
 
   return (
     <>
       <div className="room disco" />
-      <div className="room star" />
+      <div className="room moon" />
       <div className="room sun" />
       <div className="layer behind" ref={behind} aria-hidden="true" />
       <div className="layer front" ref={front} aria-hidden="true" />
@@ -53,8 +57,10 @@ export default function Disco() {
         <a href="#projects">Projects</a>
         <a href="#work">Work</a>
         <a href="#hello">Hello</a>
-        <Moods />
       </nav>
+      <div id="moods" className="glass off" ref={moods}>
+        <Moods />
+      </div>
 
       <div id="dock" className="glass" ref={dock}>
         <Moods />

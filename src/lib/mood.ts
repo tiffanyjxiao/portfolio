@@ -1,5 +1,5 @@
 // The color scheme. It lives on <html data-mood="…"> so CSS, React and the 3D scene all read one place.
-export type Mood = "sun" | "star" | "disco";
+export type Mood = "sun" | "moon" | "disco";
 
 const listeners = new Set<() => void>();
 

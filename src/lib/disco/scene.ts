@@ -26,6 +26,7 @@ export type Parts = {
   dock: HTMLElement;
   cue: HTMLElement;
   bar: HTMLElement;
+  moods: HTMLElement;
 };
 
 export function startDisco(parts: Parts) {
@@ -162,7 +163,9 @@ export function startDisco(parts: Parts) {
     const landing = 1 - smooth(p / 0.14);
     fade(parts.dock, landing);
     fade(parts.cue, landing);
-    fade(parts.bar, smooth((p - 0.84) / 0.12));
+    const page = smooth((p - 0.84) / 0.12);
+    fade(parts.bar, page);
+    fade(parts.moods, page);
     parts.dock.style.transform = parts.cue.style.transform = `translateY(${(1 - landing) * 30}px)`;
     parts.grab.style.display = p > 0.12 ? "none" : "";
 

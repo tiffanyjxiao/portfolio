@@ -96,17 +96,17 @@ export const work = [
 
 export const personal = {
   title: "Off the clock",
-  // `note` is optional
+  // `note` is optional. Put *stars* around words to make them italic.
   hobbies: [
     { name: "Fashion", note: "Ballet flats and midi skirts" },
     { name: "Sketching", note: "Textured sketchbooks and juicy black pens" },
     { name: "Photography", note: "35mm film" },
     { name: "Architecture", note: "Watching Architectural Digest on YouTube" },
-    { name: "Literature", note: "Current favorite: The Correspondent" },
+    { name: "Literature", note: "Current favorite: *The Correspondent*" },
   ],
 };
 
 export const goodbye = {
   title: "The floor is yours",
-  line: "Come say hi.",
+  line: "Let’s make something shine.",
 };

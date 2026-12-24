@@ -4,6 +4,10 @@ import Links from "@/components/Links";
 import ProjectCard from "@/components/ProjectCard";
 import { goodbye, me, personal, projects, work } from "@/content";
 
+/** Turns "a *b* c" into a, italic b, c. */
+const italics = (text: string) =>
+  text.split("*").map((part, i) => (i % 2 ? <em key={i}>{part}</em> : part));
+
 export default function Home() {
   return (
     <>
@@ -55,7 +59,7 @@ export default function Home() {
             {personal.hobbies.map((h) => (
               <li key={h.name}>
                 <h3>{h.name}</h3>
-                {h.note && <p className="soft">{h.note}</p>}
+                {h.note && <p className="soft">{italics(h.note)}</p>}
               </li>
             ))}
           </ul>

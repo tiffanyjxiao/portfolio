@@ -31,7 +31,7 @@ export const looks: Record<Mood, Look> = {
     },
     light: { colors: ["#fff4e2", "#ff8f66", "#a9f2ea", "#ffe0ae"], gain: 0.82, reading: 0.26, prism: 0.24, pale: 0, shade: 0.34, burst: 0.8 },
   },
-  star: {
+  moon: {
     room: {
       top: "#3a4ea8", middle: "#0a1030", bottom: "#6d4c98", exposure: 1.12,
       lamps: [["#eef2ff", 9, 5, 8, 5, 2.6], ["#ffcf73", 7, -7, 1, 6, 2.2], ["#8fa8ff", 6, 8, -3, 3, 3], ["#ffffff", 6, -2, 5, 9, 0.9]],

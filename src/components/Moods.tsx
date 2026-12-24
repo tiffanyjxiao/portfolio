@@ -5,8 +5,8 @@ import { getMood, onMood, setMood, type Mood } from "@/lib/mood";
 
 const moods: { id: Mood; emoji: string; label: string }[] = [
   { id: "sun", emoji: "🌞", label: "Morning colors" },
-  { id: "star", emoji: "⭐️", label: "Night colors" },
-  { id: "disco", emoji: "🪩", label: "Disco colors" },
+  { id: "moon", emoji: "🌒", label: "Night colors" },
+  { id: "disco", emoji: "⭐️", label: "Disco colors" },
 ];
 
 export default function Moods() {
