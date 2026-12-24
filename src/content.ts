@@ -82,7 +82,7 @@ export const work = [
     when: "2024–26",
     did: "Taught Scratch online at a nonprofit reaching students in 34 states and 13 countries.",
   },
-  { place: "Hack4Impact at Penn", role: "Education Chair, Full-Stack Developer", when: "Now", did: "" },
+  { place: "Hack4Impact at UPenn", role: "Education Chair, Full-Stack Developer", when: "Now", did: "" },
 ];
 
 export const personal = {
