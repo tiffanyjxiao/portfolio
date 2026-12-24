@@ -155,6 +155,7 @@ export function startDisco(parts: Parts) {
 
     const seen = smooth((p - NAME_IN[0]) / (NAME_IN[1] - NAME_IN[0]));
     name.style.opacity = String(seen);
+    name.classList.toggle("unseen", seen < 0.5);
     name.style.transform = seen < 1 ? `scale(${mix(0.6, 1, seen)})` : "";
     name.style.filter = seen > 0 && seen < 0.98 ? `blur(${((1 - seen) * 14).toFixed(1)}px)` : "";
 

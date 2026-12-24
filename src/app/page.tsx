@@ -1,7 +1,8 @@
 import Disco from "@/components/Disco";
 import Flashback from "@/components/Flashback";
+import Links from "@/components/Links";
 import ProjectCard from "@/components/ProjectCard";
-import { me, projects, work } from "@/content";
+import { goodbye, me, personal, projects, work } from "@/content";
 
 export default function Home() {
   return (
@@ -15,7 +16,12 @@ export default function Home() {
           <div className="stage">
             <div id="name">
               <h1>{me.name}</h1>
-              <p>{me.intro}</p>
+              <p>
+                {me.intro}
+                <span className="reach">
+                  {me.reach} <Links />
+                </span>
+              </p>
             </div>
           </div>
         </section>
@@ -43,11 +49,22 @@ export default function Home() {
           </ul>
         </section>
 
+        <section id="personal" className="wrap">
+          <h2>{personal.title}</h2>
+          <ul>
+            {personal.hobbies.map((h) => (
+              <li key={h.name}>
+                <h3>{h.name}</h3>
+                {h.note && <p className="soft">{h.note}</p>}
+              </li>
+            ))}
+          </ul>
+        </section>
+
         <section id="hello" className="wrap">
-          <h2>Save me a dance</h2>
-          <p>
-            Or just find me on <a href={me.linkedin}>LinkedIn</a>.
-          </p>
+          <h2>{goodbye.title}</h2>
+          <p>{goodbye.line}</p>
+          <Links named />
         </section>
       </main>
     </>

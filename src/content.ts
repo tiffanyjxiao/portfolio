@@ -9,11 +9,13 @@ import hurricane from "../public/img/hurricane.webp";
 
 export const me = {
   name: "Tiffany Xiao",
-  intro:
-    "I’m a computer science student at Penn. I build web apps from the database to the last bit of sparkle.",
+  intro: "I’m a computer science student at Penn.",
+  reach: "Reach me at:",
   description:
     "Tiffany Xiao is a computer science student at Penn who builds web apps, front to back.",
-  linkedin: "https://linkedin.com/in/tiffanyjxiao",
+  linkedin: "https://www.linkedin.com/in/tiffanyjxiao",
+  github: "https://github.com/tiffanyjxiao",
+  email: "tiffanyx@engineering.upenn.edu",
 };
 
 export const flashback = {
@@ -91,3 +93,20 @@ export const work = [
   },
   { place: "Hack4Impact at Penn", role: "Education chair", when: "Now", did: "" },
 ];
+
+export const personal = {
+  title: "Off the clock",
+  // `note` is optional
+  hobbies: [
+    { name: "Fashion", note: "Ballet flats and midi skirts" },
+    { name: "Sketching", note: "Textured sketchbooks and juicy black pens" },
+    { name: "Photography", note: "35mm film" },
+    { name: "Architecture", note: "Watching Architectural Digest on YouTube" },
+    { name: "Literature", note: "Current favorite: The Correspondent" },
+  ],
+};
+
+export const goodbye = {
+  title: "The floor is yours",
+  line: "Come say hi.",
+};
