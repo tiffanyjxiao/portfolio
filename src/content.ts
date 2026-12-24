@@ -66,23 +66,23 @@ export const projects: Project[] = [
 export const work = [
   {
     place: "RTX BBN Technologies",
-    role: "Software engineer intern",
+    role: "Software Engineer Intern",
     when: "2026",
     did: "Interface components for a guided mode that walks people through complex planning software.",
   },
   {
     place: "MIT Beaver Works",
-    role: "Student researcher",
+    role: "Student Researcher",
     when: "2025",
     did: "Led a team of eight training a damage-detection model on 4,000+ satellite images.",
   },
   {
     place: "Acton Institute of Computer Science",
-    role: "Programming instructor",
+    role: "Programming Instructor",
     when: "2024–26",
     did: "Taught Scratch online at a nonprofit reaching students in 34 states and 13 countries.",
   },
-  { place: "Hack4Impact at Penn", role: "Education chair", when: "Now", did: "" },
+  { place: "Hack4Impact at Penn", role: "Education Chair, Full-Stack Developer", when: "Now", did: "" },
 ];
 
 export const personal = {
